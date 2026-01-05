@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Fourni</title>
+    <style>
+        /* --- COPYING CORE STYLES FOR CONSISTENCY --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+            --secondary-color: #0072FF;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+            --light-bg: #f8f9fa;
+            --border-color: #e1e1e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo { display: flex; align-items: center; }
+        .logo img { height: 50px; width: auto; display: block; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .nav-links li.active a { color: var(--secondary-color); font-weight: bold; }
+
+        .btn-download-nav {
+            padding: 8px 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-download-nav:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* --- CONTACT PAGE STYLES --- */
+        .page-header {
+            padding-top: 150px;
+            padding-bottom: 60px;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        
+        .highlight-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Left Side: Info */
+        .contact-info {
+            background: var(--primary-gradient);
+            padding: 40px;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-info h2 { font-size: 1.8rem; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 30px; opacity: 0.9; }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .info-item .icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--white); /* Overriding default icon color */
+            width: 30px;
+            text-align: center;
+        }
+
+        .social-links { margin-top: 30px; }
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .social-links a:hover { opacity: 1; }
+
+        /* Right Side: Form */
+        .contact-form {
+            padding: 40px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover { transform: translateY(-2px); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: var(--white);
+            padding: 50px 0;
+            text-align: center;
+        }
+        .footer-text { color: #888; margin-top: 20px; font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="./assets/Fourni.png" alt="Fourni Logo">
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li> <li class="active"><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="./app-release.apk" download class="btn-download-nav">Get App</a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Get in <span class="highlight-text">Touch</span></h1>
+            <p>Have questions or feedback? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <div>
+                        <h2>Contact Information</h2>
+                        <p>Fill out the form and our team will get back to you within 24 hours.</p>
+                        
+                        <div class="info-item">
+                            <span class="icon">📍</span>
+                            <span>Naama, Algeria</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">📧</span>
+                            <span>support@fourni.com</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">📞</span>
+                            <span>+213 123 456 789</span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>Fourni</h3>
+            <p class="footer-text">&copy; 2025 Fourni </p>
+        </div>
+    </footer>
+
+</body>
+</html>
